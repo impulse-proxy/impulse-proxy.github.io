@@ -74,10 +74,13 @@ export default function Home() {
               Open source · {siteConfig.maturity} · Controlled rollout
             </Link>
             <h1 className="mt-8 max-w-3xl text-balance text-5xl font-semibold leading-[0.96] tracking-[-0.065em] sm:text-6xl lg:text-[5rem]">
-              Control traffic. Keep the backend simple.
+              Stay in control when API backends struggle.
             </h1>
             <p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground sm:text-xl">{siteConfig.description}</p>
             <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
+              Put Impulse in front of the services you already run. Apply routing and resilience policy at the edge, then inspect how traffic and backends respond.
+            </p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
               {siteConfig.maturity} software intended for controlled production rollout. Interfaces and operational boundaries may still change before general availability.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
