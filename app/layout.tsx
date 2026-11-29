@@ -12,7 +12,7 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const title = "Impulse — reverse proxy and edge runtime";
+const title = "Impulse — edge runtime for high-trust APIs";
 const description = `${siteConfig.description} ${siteConfig.maturity} software intended for controlled production rollout.`;
 
 export const metadata: Metadata = {

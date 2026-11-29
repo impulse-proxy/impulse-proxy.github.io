@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Impulse",
   url: "https://impulse-proxy.github.io",
   description:
-    "Impulse is an open-source reverse proxy and edge runtime. Pingora serves production HTTP/1.1 and HTTP/2 ingress; HTTP/3 remains experimental.",
+    "Impulse is an open-source edge runtime for high-trust APIs, routing traffic to existing backends with operator-controlled resilience. Pingora serves production HTTP/1.1 and HTTP/2 ingress; HTTP/3 remains experimental.",
   maturity: "Pre-GA",
   links: {
     docs: "https://impulse-proxy.github.io/docs/",
