@@ -7,6 +7,8 @@ export const siteConfig = {
   links: {
     docs: "https://impulse-proxy.github.io/docs/",
     architecture: "https://impulse-proxy.github.io/docs/architecture/overview",
+    observability: "https://impulse-proxy.github.io/docs/operations/observability",
+    observabilityControl: "https://impulse-proxy.github.io/docs/configuration/observability-and-control",
     pluginBuilds: "https://impulse-proxy.github.io/docs/configuration/plugin-builds",
     production: "https://impulse-proxy.github.io/docs/deployment/production",
     quickstart: "https://impulse-proxy.github.io/docs/getting-started/quickstart",
