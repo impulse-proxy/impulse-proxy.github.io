@@ -42,7 +42,7 @@ export function Footer() {
               <span className="text-lg font-semibold tracking-[-0.03em]">{siteConfig.name}</span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-6 text-white/50">
-              Open-source reverse proxy and edge runtime with production Pingora H1/H2 ingress and experimental HTTP/3.
+              {siteConfig.description}
             </p>
             <span className="mt-6 inline-flex rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/55">
               {siteConfig.maturity} · Controlled production rollout

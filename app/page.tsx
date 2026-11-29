@@ -150,9 +150,9 @@ export default function Home() {
             </article>
 
             <article className="rounded-3xl border border-border bg-foreground p-7 text-background shadow-sm sm:p-8 lg:col-span-5">
-              <div className="flex items-center justify-between"><div className="flex size-10 items-center justify-center rounded-xl border border-background/15 bg-background/10"><Gauge aria-hidden="true" className="size-5" /></div><span className="text-xs text-background/50">6 strategies</span></div>
+              <div className="flex items-center justify-between"><div className="flex size-10 items-center justify-center rounded-xl border border-background/15 bg-background/10"><Gauge aria-hidden="true" className="size-5" /></div><span className="text-xs text-background/50">6 strategy families</span></div>
               <h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">Health-aware balancing</h3>
-              <p className="mt-3 text-sm leading-6 text-background/60">Ready-backend selection combines active checks, passive feedback, retry exclusions, and generation-owned membership.</p>
+              <p className="mt-3 text-sm leading-6 text-background/60">Ready-backend selection combines active checks, passive feedback, retry exclusions, and generation-owned membership. Round robin and random support backend weights.</p>
               <div className="mt-7 flex flex-wrap gap-2">{strategies.map((strategy) => <span key={strategy} className="rounded-full border border-background/15 bg-background/[0.06] px-3 py-1.5 text-xs text-background/75">{strategy}</span>)}</div>
             </article>
 
