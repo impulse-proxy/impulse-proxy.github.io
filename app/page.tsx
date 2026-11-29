@@ -165,7 +165,15 @@ export default function Home() {
               <Link href={siteConfig.links.pluginBuilds} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-foreground">Explore build profiles →</Link>
             </article>
 
-            <article className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-7">
+            <article className="rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-7">
+              <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-muted/50"><Pulse aria-hidden="true" className="size-5" /></div>
+              <h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">Graceful degradation under pressure</h3>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">When configured in-flight pressure reaches its trigger, brownout can shed non-core routes while allowing configured core routes through. It recovers below a separate threshold.</p>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">Adaptive admission, route queue caps, retry budgets, and circuit breakers add separate controls for pressure and backend failures.</p>
+              <Link href={siteConfig.links.resilience} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-foreground">Explore resilience controls →</Link>
+            </article>
+
+            <article className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-5">
               <div aria-hidden="true" className="absolute right-0 top-0 h-48 w-48 rounded-full bg-emerald-500/[0.06] blur-3xl" />
               <div className="relative"><div className="flex size-10 items-center justify-center rounded-xl border border-border bg-muted/50"><Stack aria-hidden="true" className="size-5" /></div>
                 <h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">Safe runtime generations</h3>
@@ -174,7 +182,7 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-12">
+            <article className="rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-7">
               <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
                 <div><div className="flex size-10 items-center justify-center rounded-xl border border-border bg-muted/50"><Pulse aria-hidden="true" className="size-5" /></div><h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">Operational signals that agree</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">Stable Prometheus metrics, logs, optional OTLP traces, audit events, and runtime status support deployment-owned dashboards and alerts.</p></div>
                 <div className="grid gap-3 sm:grid-cols-3">

@@ -10,6 +10,7 @@ export const siteConfig = {
     pluginBuilds: "https://impulse-proxy.github.io/docs/configuration/plugin-builds",
     production: "https://impulse-proxy.github.io/docs/deployment/production",
     quickstart: "https://impulse-proxy.github.io/docs/getting-started/quickstart",
+    resilience: "https://impulse-proxy.github.io/docs/configuration/resilience",
     status: "https://impulse-proxy.github.io/docs/reference/status-and-limitations",
     security: "https://impulse-proxy.github.io/docs/concepts/security-model",
     github: "https://github.com/impulse-proxy/impulse",
