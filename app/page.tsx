@@ -45,13 +45,14 @@ const configSnippet = `version: 1
 
 listen:
   protocol: http3
+  address: "127.0.0.1"
   port: 9889
   tls:
-    cert: certs/proxy-cert.pem
-    key: certs/proxy-key-pkcs8.pem
+    cert: "certs/proxy-fullchain.pem"
+    key: "certs/proxy-key-pkcs8.pem"
 
 upstream:
-  api_backend:
+  api_pool:
     route:
       path_prefix: /api
     backends:
@@ -219,9 +220,9 @@ export default function Home() {
               <Link href={siteConfig.links.production} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-foreground">Review production deployment →</Link>
             </div>
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-neutral-950 text-white shadow-[0_28px_75px_rgba(0,0,0,0.2)]">
-              <div className="flex h-12 items-center justify-between border-b border-white/10 px-5 text-white/50"><div className="flex items-center gap-2 text-xs"><BracketsCurly aria-hidden="true" className="size-3.5" /> config.yaml</div><span className="text-xs">YAML</span></div>
+              <div className="flex h-12 items-center justify-between border-b border-white/10 px-5 text-white/50"><div className="flex items-center gap-2 text-xs"><BracketsCurly aria-hidden="true" className="size-3.5" /> Illustrative excerpt · config/config.sample.yaml</div><span className="text-xs">YAML</span></div>
               <pre className="overflow-x-auto p-6 font-mono text-[12px] leading-6 text-white/70 sm:p-8 sm:text-[13px]"><code>{configSnippet}</code></pre>
-              <div className="border-t border-white/10 p-5 sm:px-8"><p className="text-xs font-medium uppercase tracking-[0.15em] text-white/35">First request · production H1</p><code className="mt-3 block overflow-x-auto rounded-lg bg-white/[0.06] px-3 py-3 text-xs text-white/80">curl --http1.1 --insecure https://localhost:9889/api</code><p className="mt-3 text-xs leading-5 text-white/45">HTTP/3 remains an optional experimental path.</p></div>
+              <div className="border-t border-white/10 p-5 sm:px-8"><p className="text-xs font-medium uppercase tracking-[0.15em] text-white/35">Local smoke check · production H1</p><code className="mt-3 block overflow-x-auto rounded-lg bg-white/[0.06] px-3 py-3 text-xs text-white/80">curl --http1.1 --insecure https://localhost:9889/api</code><p className="mt-3 text-xs leading-5 text-white/45">Assumes a local backend at <code>127.0.0.1:8001</code>. Use <code>--insecure</code> only with a temporary local certificate. HTTP/3 remains experimental.</p></div>
             </div>
           </div>
         </div>
