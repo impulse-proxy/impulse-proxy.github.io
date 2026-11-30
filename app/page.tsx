@@ -45,13 +45,14 @@ const configSnippet = `version: 1
 
 listen:
   protocol: http3
+  address: "127.0.0.1"
   port: 9889
   tls:
-    cert: certs/proxy-cert.pem
-    key: certs/proxy-key-pkcs8.pem
+    cert: "certs/proxy-fullchain.pem"
+    key: "certs/proxy-key-pkcs8.pem"
 
 upstream:
-  api_backend:
+  api_pool:
     route:
       path_prefix: /api
     backends:
@@ -74,10 +75,13 @@ export default function Home() {
               Open source · {siteConfig.maturity} · Controlled rollout
             </Link>
             <h1 className="mt-8 max-w-3xl text-balance text-5xl font-semibold leading-[0.96] tracking-[-0.065em] sm:text-6xl lg:text-[5rem]">
-              Control traffic. Keep the backend simple.
+              Stay in control when API backends struggle.
             </h1>
             <p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground sm:text-xl">{siteConfig.description}</p>
             <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
+              Put Impulse in front of the services you already run. Apply routing and resilience policy at the edge, then inspect how traffic and backends respond.
+            </p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
               {siteConfig.maturity} software intended for controlled production rollout. Interfaces and operational boundaries may still change before general availability.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -146,9 +150,9 @@ export default function Home() {
             </article>
 
             <article className="rounded-3xl border border-border bg-foreground p-7 text-background shadow-sm sm:p-8 lg:col-span-5">
-              <div className="flex items-center justify-between"><div className="flex size-10 items-center justify-center rounded-xl border border-background/15 bg-background/10"><Gauge aria-hidden="true" className="size-5" /></div><span className="text-xs text-background/50">6 strategies</span></div>
+              <div className="flex items-center justify-between"><div className="flex size-10 items-center justify-center rounded-xl border border-background/15 bg-background/10"><Gauge aria-hidden="true" className="size-5" /></div><span className="text-xs text-background/50">6 strategy families</span></div>
               <h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">Health-aware balancing</h3>
-              <p className="mt-3 text-sm leading-6 text-background/60">Ready-backend selection combines active checks, passive feedback, retry exclusions, and generation-owned membership.</p>
+              <p className="mt-3 text-sm leading-6 text-background/60">Ready-backend selection combines active checks, passive feedback, retry exclusions, and generation-owned membership. Round robin and random support backend weights.</p>
               <div className="mt-7 flex flex-wrap gap-2">{strategies.map((strategy) => <span key={strategy} className="rounded-full border border-background/15 bg-background/[0.06] px-3 py-1.5 text-xs text-background/75">{strategy}</span>)}</div>
             </article>
 
@@ -162,7 +166,15 @@ export default function Home() {
               <Link href={siteConfig.links.pluginBuilds} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-foreground">Explore build profiles →</Link>
             </article>
 
-            <article className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-7">
+            <article className="rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-7">
+              <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-muted/50"><Pulse aria-hidden="true" className="size-5" /></div>
+              <h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">Graceful degradation under pressure</h3>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">When configured in-flight pressure reaches its trigger, brownout can shed non-core routes while allowing configured core routes through. It recovers below a separate threshold.</p>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">Adaptive admission, route queue caps, retry budgets, and circuit breakers add separate controls for pressure and backend failures.</p>
+              <Link href={siteConfig.links.resilience} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-foreground">Explore resilience controls →</Link>
+            </article>
+
+            <article className="relative overflow-hidden rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-5">
               <div aria-hidden="true" className="absolute right-0 top-0 h-48 w-48 rounded-full bg-emerald-500/[0.06] blur-3xl" />
               <div className="relative"><div className="flex size-10 items-center justify-center rounded-xl border border-border bg-muted/50"><Stack aria-hidden="true" className="size-5" /></div>
                 <h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">Safe runtime generations</h3>
@@ -171,9 +183,9 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-12">
+            <article className="rounded-3xl border border-border bg-card p-7 shadow-sm sm:p-8 lg:col-span-7">
               <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-center">
-                <div><div className="flex size-10 items-center justify-center rounded-xl border border-border bg-muted/50"><Pulse aria-hidden="true" className="size-5" /></div><h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">Operational signals that agree</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">Stable Prometheus metrics, logs, optional OTLP traces, audit events, and runtime status support deployment-owned dashboards and alerts.</p></div>
+                <div><div className="flex size-10 items-center justify-center rounded-xl border border-border bg-muted/50"><Pulse aria-hidden="true" className="size-5" /></div><h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">Operational signals that agree</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">Prometheus metrics, structured logs, optional OTLP traces, Control API runtime views, and audit events help operators correlate traffic, backend health, and runtime changes.</p><div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium"><Link href={siteConfig.links.observability} target="_blank" rel="noopener noreferrer" className="underline decoration-border underline-offset-4 hover:decoration-foreground">Observability guide →</Link><Link href={siteConfig.links.observabilityControl} target="_blank" rel="noopener noreferrer" className="underline decoration-border underline-offset-4 hover:decoration-foreground">Configuration and Control API →</Link></div></div>
                 <div className="grid gap-3 sm:grid-cols-3">
                   {operatorSignals.map(({ icon: Icon, title, detail }) => <div key={title} className="rounded-2xl border border-border bg-muted/30 p-5"><Icon aria-hidden="true" className="size-4" /><p className="mt-8 text-sm font-medium">{title}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p></div>)}
                 </div>
@@ -208,9 +220,9 @@ export default function Home() {
               <Link href={siteConfig.links.production} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-foreground">Review production deployment →</Link>
             </div>
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-neutral-950 text-white shadow-[0_28px_75px_rgba(0,0,0,0.2)]">
-              <div className="flex h-12 items-center justify-between border-b border-white/10 px-5 text-white/50"><div className="flex items-center gap-2 text-xs"><BracketsCurly aria-hidden="true" className="size-3.5" /> config.yaml</div><span className="text-xs">YAML</span></div>
+              <div className="flex h-12 items-center justify-between border-b border-white/10 px-5 text-white/50"><div className="flex items-center gap-2 text-xs"><BracketsCurly aria-hidden="true" className="size-3.5" /> Illustrative excerpt · config/config.sample.yaml</div><span className="text-xs">YAML</span></div>
               <pre className="overflow-x-auto p-6 font-mono text-[12px] leading-6 text-white/70 sm:p-8 sm:text-[13px]"><code>{configSnippet}</code></pre>
-              <div className="border-t border-white/10 p-5 sm:px-8"><p className="text-xs font-medium uppercase tracking-[0.15em] text-white/35">First request · production H1</p><code className="mt-3 block overflow-x-auto rounded-lg bg-white/[0.06] px-3 py-3 text-xs text-white/80">curl --http1.1 --insecure https://localhost:9889/api</code><p className="mt-3 text-xs leading-5 text-white/45">HTTP/3 remains an optional experimental path.</p></div>
+              <div className="border-t border-white/10 p-5 sm:px-8"><p className="text-xs font-medium uppercase tracking-[0.15em] text-white/35">Local smoke check · production H1</p><code className="mt-3 block overflow-x-auto rounded-lg bg-white/[0.06] px-3 py-3 text-xs text-white/80">curl --http1.1 --insecure https://localhost:9889/api</code><p className="mt-3 text-xs leading-5 text-white/45">Assumes a local backend at <code>127.0.0.1:8001</code>. Use <code>--insecure</code> only with a temporary local certificate. HTTP/3 remains experimental.</p></div>
             </div>
           </div>
         </div>
