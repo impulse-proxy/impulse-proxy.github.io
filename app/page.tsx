@@ -230,7 +230,7 @@ export default function Home() {
                 ))}
               </div>
               <p className="mt-10 border-t border-border pt-6 text-base leading-7 text-muted-foreground">
-                The observability package also includes optional OTLP traces, audit events, Grafana dashboards, Prometheus recording rules and alerts, and SLO definitions.
+                The runtime also emits optional OTLP traces and audit events, and the repository ships example Grafana dashboards, Prometheus recording rules and alerts, and SLO definitions to adapt to your deployment.
               </p>
             </div>
           </div>

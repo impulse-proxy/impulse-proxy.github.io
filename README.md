@@ -16,7 +16,7 @@ The Impulse project is split across three repositories:
 
 | Repository | Responsibility |
 | --- | --- |
-| [`impulse-proxy/impulse-proxy.github.io`](https://github.com/impulse-proxy/impulse-proxy.github.io) | Product homepage, positioning, navigation, and web metadata |
+| [`impulse-proxy/website`](https://github.com/impulse-proxy/website) | Product homepage, positioning, navigation, and web metadata |
 | [`impulse-proxy/docs`](https://github.com/impulse-proxy/docs) | Installation, configuration, architecture, operations, and reference documentation |
 | [`impulse-proxy/impulse`](https://github.com/impulse-proxy/impulse) | Runtime source, tests, packaging, release notes, and contribution workflow |
 
@@ -45,7 +45,7 @@ claims.
 
 The site uses Next.js, React, TypeScript, and Tailwind CSS. Development requires:
 
-- Node.js 20.9 or newer, as required by the checked-in Next.js version
+- Node.js 22 or newer (CI uses Node 22; Node 20 is end of life)
 - npm, using the committed `package-lock.json`
 
 No environment variables are currently required for local development or the
